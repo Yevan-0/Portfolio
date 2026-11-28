@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "Yevan Dewathanthriarachchi | Software Engineer",
+    "description": "Portfolio of Yevan Dewathanthriarachchi, a software engineer based in Sri Lanka."
+  },
+  "nav": {
+    "label": "Main",
+    "brand": "Yevan",
+    "skip": "Skip to content",
+    "openMenu": "Menu",
+    "closeMenu": "Close",
+    "links": [
+      {
+        "label": "About",
+        "section": "about"
+      },
+      {
+        "label": "Experience",
+        "section": "experience"
+      },
+      {
+        "label": "Stack",
+        "section": "stack"
+      },
+      {
+        "label": "Work",
+        "section": "work"
+      },
+      {
+        "label": "GitHub",
+        "section": "github"
+      },
+      {
+        "label": "Résumé",
+        "section": "resume"
+      },
+      {
+        "label": "Gallery",
+        "section": "gallery"
+      },
+      {
+        "label": "Contact",
+        "section": "contact"
+      }
+    ]
+  },
+  "header": {
+    "currently": {
+      "label": "Currently:",
+      "value": "Technical Marketing Engineer, Panaceata US"
+    },
+    "basedIn": {
+      "label": "Based in:",
+      "value": "Sri Lanka",
+      "timeZone": "Asia/Colombo"
+    },
+    "navigation": "Navigation:"
+  },
+  "hero": {
+    "explore": "Scroll to explore"
+  },
+  "sections": {
+    "about": {
+      "title": "About",
+      "accent": "the engineer"
+    },
+    "experience": {
+      "title": "Experience",
+      "accent": "and timeline"
+    },
+    "stack": {
+      "title": "The",
+      "accent": "stack"
+    },
+    "work": {
+      "title": "Selected",
+      "accent": "work"
+    },
+    "github": {
+      "title": "On",
+      "accent": "GitHub"
+    },
+    "resume": {
+      "title": "The",
+      "accent": "résumé"
+    },
+    "gallery": {
+      "title": "Photo",
+      "accent": "gallery"
+    },
+    "contact": {
+      "title": "Get in",
+      "accent": "touch"
+    }
+  },
+  "footer": {
+    "note": "Built with Next.js",
+    "copyright": "© 2026 Yevan Dewathanthriarachchi",
+    "lab": "Lab"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That page does not exist.",
+    "home": "Back to home"
+  },
+  "timeline": {
+    "work": "Work",
+    "education": "Education"
+  },
+  "work": {
+    "archive": "Archive",
+    "caseStudy": "Read case study",
+    "live": "Live demo",
+    "code": "Source code",
+    "overview": "Overview",
+    "highlights": "What it does",
+    "stack": "Built with",
+    "next": "Next project",
+    "back": "All work",
+    "newTab": "(opens in a new tab)",
+    "keyboard": {
+      "label": "3D model of a mechanical keyboard that comes apart as you scroll, its keys then spelling each project name",
+      "title": "Take it apart",
+      "parts": [
+        "Keycaps",
+        "Stems",
+        "Springs",
+        "Switches",
+        "Plate",
+        "Circuit board",
+        "Case"
+      ]
+    }
+  },
+  "github": {
+    "followers": "Followers",
+    "repositories": "Repositories",
+    "stars": "Stars",
+    "profile": "View profile",
+    "contributions": "contributions in the last year",
+    "top": "Recently updated",
+    "unavailable": "GitHub data could not be loaded just now."
+  },
+  "resume": {
+    "text": "A one-page summary of my education, experience and projects.",
+    "download": "Download CV",
+    "request": "Request my CV",
+    "subject": "CV request"
+  },
+  "gallery": {
+    "text": "Alongside software, I work as a freelance photographer.",
+    "soon": "Photos coming soon.",
+    "camera": {
+      "label": "3D model of a camera that comes apart as you scroll, its parts then dropping into the photo gallery",
+      "title": "Behind the lens",
+      "parts": [
+        "Lens",
+        "Aperture",
+        "Sensor",
+        "Shutter",
+        "Viewfinder",
+        "Body"
+      ]
+    }
+  },
+  "contact": {
+    "text": "Open to conversations about software engineering roles and collaborations.",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "whatsappLink": "Connect on WhatsApp",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "soon": "coming soon"
+  },
+  "terminal": {
+    "title": "yevan@colombo: ~",
+    "prompt": "yevan@colombo ~ $",
+    "command": "ls stack/"
+  },
+  "domains": {
+    "main": "yevanda.com",
+    "lab": "lab.yevanda.com"
+  }
+}
