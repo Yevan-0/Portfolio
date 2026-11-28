@@ -1,0 +1,162 @@
+{
+  "featured": [
+    {
+      "slug": "lb-finance",
+      "name": "LB Finance Annual Report",
+      "summary": "Frontend work on the LB Finance annual report, built during my internship at Arimac.",
+      "overview": "LB Finance is a listed finance company in Sri Lanka. As a Frontend Software Engineer Intern at Arimac, I worked on the frontend of its annual report project, turning financial data into interactive components.",
+      "highlights": [
+        "Built reusable UI components and features in React.",
+        "Developed interactive charts for the financial dashboard with ApexCharts to show key metrics.",
+        "Structured and consumed JSON data to feed dynamic components.",
+        "Added animations and transitions to improve interactivity."
+      ],
+      "tags": [
+        "React",
+        "ApexCharts",
+        "JSON"
+      ],
+      "live": "https://lbannualreports.lk",
+      "image": "/images/lb-finance.webp"
+    },
+    {
+      "slug": "sampath-bank",
+      "name": "Sampath Bank Website and CRM",
+      "summary": "Work on the corporate website and CRM reporting system for one of Sri Lanka’s leading commercial banks.",
+      "overview": "Sampath Bank is one of Sri Lanka’s leading commercial banks. As a Frontend Software Engineer Intern at Arimac, I contributed to its corporate website and CRM reporting system.",
+      "highlights": [
+        "Populated the website’s CRM database with accurate, consistent records.",
+        "Worked with the design and development teams to turn CRM data requirements into a user-friendly interface.",
+        "Reviewed and validated content before publishing to reduce errors in client-facing material.",
+        "Handled data entry and design tasks in parallel to help the team meet deadlines."
+      ],
+      "tags": [
+        "CRM",
+        "Corporate website",
+        "Content"
+      ],
+      "live": "https://www.sampath.lk/",
+      "image": ""
+    },
+    {
+      "slug": "yevans-lab",
+      "name": "Yevan’s Lab",
+      "summary": "The effects and 3D models behind this portfolio, on a page you can play with.",
+      "overview": "Yevan’s Lab gathers what moves on this site: a portrait rebuilt from its own pixels, a page that tears open, and a mechanical keyboard and a camera that come apart as you scroll.",
+      "highlights": [
+        "Keyboard and camera modelled in code with Three.js, with no model files.",
+        "Particle portrait and page tear drawn on canvas.",
+        "Lighter effects on phones, and reduced motion is respected.",
+        "All wording kept in editable JSON files."
+      ],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Three.js",
+        "Canvas",
+        "Lenis"
+      ],
+      "live": "/lab-yevanda",
+      "image": "/images/yevans-lab.webp"
+    },
+    {
+      "slug": "torii-gate",
+      "name": "Torii Gate",
+      "summary": "A 3D browser game that teaches Japanese hiragana and katakana.",
+      "overview": "Torii Gate turns kana practice into a game. The player moves a character around a 3D stage and picks the symbol that matches the sound, with more choices to tell apart at each stage.",
+      "highlights": [
+        "Rigid-body physics and collision detection with Rapier, with WASD and arrow-key controls.",
+        "Menu, gameplay and game-over states managed with Zustand.",
+        "Randomly generated stages that get harder as the player advances.",
+        "Audio pronunciation for each kana."
+      ],
+      "tags": [
+        "React",
+        "Three.js",
+        "React Three Fiber",
+        "Rapier",
+        "Zustand"
+      ],
+      "repo": "https://github.com/Yevan-0/torii-game",
+      "live": "https://yevan-0.github.io/torii-game/",
+      "image": "/images/torii-gate.webp"
+    },
+    {
+      "slug": "highway-rush",
+      "name": "Highway Rush",
+      "summary": "A car-dodging arcade game played with the keyboard or by tilting a phone.",
+      "overview": "Highway Rush is a three-lane driving game written in React. The road scrolls, other cars arrive from a sprite sheet, and the run ends on a collision.",
+      "highlights": [
+        "Tilt steering through the device orientation sensor, including the iOS permission prompt.",
+        "Keyboard controls on desktop.",
+        "A frame-based game loop with sprite rendering, collision detection and scoring."
+      ],
+      "tags": [
+        "React",
+        "JavaScript",
+        "Device APIs"
+      ],
+      "repo": "https://github.com/Yevan-0/react-assignments/blob/main/src/assignments/Assignment_42.jsx",
+      "live": "https://yevan-0.github.io/react-assignments/dist/#/ASG-42",
+      "image": "/images/highway-rush.webp"
+    }
+  ],
+  "archive": [
+    {
+      "name": "Target Hunter",
+      "summary": "A first-person 3D shooting gallery with timed waves and an online leaderboard.",
+      "tags": [
+        "TypeScript",
+        "React Three Fiber",
+        "Supabase"
+      ],
+      "repo": "https://github.com/Yevan-0/target-hunter"
+    },
+    {
+      "name": "Credit Card Fraud Detection",
+      "summary": "A fraud classifier in JavaScript, with a random forest written from scratch.",
+      "tags": [
+        "Node.js",
+        "Danfo.js",
+        "TensorFlow.js"
+      ],
+      "repo": "https://github.com/Yevan-0/credit-card-fraud-detection"
+    },
+    {
+      "name": "News Scraper",
+      "summary": "Crawls technology news sites from their sitemaps and saves articles to PostgreSQL.",
+      "tags": [
+        "TypeScript",
+        "Crawlee",
+        "PostgreSQL"
+      ],
+      "repo": "https://github.com/Yevan-0/news-scraper"
+    },
+    {
+      "name": "Name Generator",
+      "summary": "Generates names from character-pair probabilities and scores each result.",
+      "tags": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "repo": "https://github.com/Yevan-0/name-gen"
+    },
+    {
+      "name": "OOP Tutorial",
+      "summary": "A products REST API built while studying object-oriented programming.",
+      "tags": [
+        "Java",
+        "Spring Boot"
+      ],
+      "repo": "https://github.com/Yevan-0/OOP-Tutorial"
+    },
+    {
+      "name": "Recipe Manager",
+      "summary": "A command-line recipe book with search, filtering, statistics and file storage.",
+      "tags": [
+        "Python"
+      ],
+      "repo": "https://github.com/Yevan-0/Recipe-Manager"
+    }
+  ]
+}
