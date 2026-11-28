@@ -1,71 +1,77 @@
-const USERNAME = process.env.GITHUB_USERNAME!;
-const TOKEN = process.env.GITHUB_TOKEN;
-const headers = {
-  Authorization: `Bearer ${TOKEN}`,
-  Accept: 'application/vnd.github+json'
-}
+import 'server-only'
+import { githubConfig } from './content'
 
-export async function getGitHub() {
-  const [userResp, repoRes] = await Promise.all([
-    fetch(`https://api.github.com/users/${USERNAME}`, { headers, next: { revalidate: 3600 } }),
-    fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`, { headers, next: { revalidate: 3600 } })
-  ]);
+const { username, hide } = githubConfig
+const HOUR = 3600
 
-  const user = await userResp.json();
-  const repos = await repoRes.json();
+// The token is optional: without it the profile still loads, only the contribution graph is skipped.
+const auth: Record<string, string> = process.env.GITHUB_TOKEN
+  ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+  : {}
 
-  return {
-    name: user.name,
-    login: user.login,
-    avatar: user.avatar_url,
-    followers: user.followers,
-    publicRepos: user.public_repos,
-    totalStars: repos.reduce((s: number, r: any) => s + r.stargazers_count, 0),
-    topRepos: [...repos]
-      .sort((a: any, b: any) => b.stargazers_count - a.stargazers_count)
-      .slice(0, 6)
-      .map((r: any) => ({
-        name: r.name,
-        description: r.description,
-        url: r.html_url,
-        stars: r.stargazers_count,
-        forks: r.forks_count,
-        language: r.language,
-      })),
+/** Returns null on any failure, so a GitHub outage never breaks the build or the page. */
+async function request<T>(path: string, body?: object): Promise<T | null> {
+  try {
+    const response = await fetch(`https://api.github.com${path}`, {
+      method: body ? 'POST' : 'GET',
+      headers: { Accept: 'application/vnd.github+json', ...auth },
+      body: body && JSON.stringify(body),
+      next: { revalidate: HOUR },
+    })
+    return response.ok ? ((await response.json()) as T) : null
+  } catch {
+    return null
   }
 }
 
+type User = { login: string; name: string | null; avatar_url: string; followers: number; public_repos: number }
 
-export async function getContribution() {
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      "Content-Type": "application/json",
+type Repo = {
+  name: string
+  description: string | null
+  html_url: string
+  language: string | null
+  stargazers_count: number
+  fork: boolean
+}
+
+export async function getGitHub() {
+  const [user, repos] = await Promise.all([
+    request<User>(`/users/${username}`),
+    request<Repo[]>(`/users/${username}/repos?per_page=100&sort=pushed`),
+  ])
+  if (!user || !repos) return null
+
+  return {
+    name: user.name ?? user.login,
+    login: user.login,
+    avatar: user.avatar_url,
+    followers: user.followers,
+    repositories: user.public_repos,
+    stars: repos.reduce((total, repo) => total + repo.stargazers_count, 0),
+    recent: repos.filter((repo) => !repo.fork && !hide.includes(repo.name)).slice(0, 6),
+  }
+}
+
+type Calendar = {
+  totalContributions: number
+  weeks: { contributionDays: { date: string; contributionCount: number }[] }[]
+}
+
+export async function getContributions() {
+  if (!process.env.GITHUB_TOKEN) return null
+  const result = await request<{ data?: { user?: { contributionsCollection: { contributionCalendar: Calendar } } } }>(
+    '/graphql',
+    {
+      query: `query ($login: String!) {
+        user(login: $login) {
+          contributionsCollection {
+            contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+          }
+        }
+      }`,
+      variables: { login: username },
     },
-    body: JSON.stringify({
-      query: `query GetStats($login: String!){
-        user(login: $login){
-                contributionsCollection {
-                  contributionCalendar {
-                    totalContributions
-                      weeks {
-                         contributionDays {
-                          date
-                          contributionCount
-                          weekday
-                          }
-                        }
-                      }
-                    }
-                  }
-                }`,
-      variables: { login: process.env.GITHUB_USERNAME }
-    }),
-    next: { revalidate: 3600 }
-  })
-
-  const queryData = await res.json();
-  return queryData.data.user.contributionsCollection.contributionCalendar
-
+  )
+  return result?.data?.user?.contributionsCollection.contributionCalendar ?? null
 }

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Yevan’s lab",
+    "description": "The effects and 3D models behind Yevan's portfolio, on one page."
+  },
+  "title": "Yevan’s",
+  "accent": "lab",
+  "intro": "The effects and 3D models behind this portfolio, taken apart so you can play with them.",
+  "hint": "Scroll to tear this page open",
+  "back": "Back to the portfolio",
+  "portrait": {
+    "title": "Pixel",
+    "accent": "portrait",
+    "text": "A photograph rebuilt from its own pixels. Hover over it with a mouse to break it apart.",
+    "replay": "Play again"
+  },
+  "type": {
+    "title": "Moving",
+    "accent": "type",
+    "text": "Headings rise letter by letter, and statements light up word by word as you read them.",
+    "statement": "Every word on this line waits for your scroll before it shows itself, one after the other.",
+    "items": [
+      "Blurred in",
+      "one after",
+      "another"
+    ]
+  },
+  "terminal": {
+    "title": "Typed",
+    "accent": "terminal",
+    "text": "A terminal that types its command when it comes into view, between two torn paper edges."
+  },
+  "parallax": {
+    "title": "Depth",
+    "accent": "and drift",
+    "text": "Layers that move at different speeds as you scroll, on wide screens.",
+    "cards": [
+      "Near",
+      "Middle",
+      "Far"
+    ]
+  },
+  "keyboard": {
+    "title": "The",
+    "accent": "keyboard",
+    "text": "A 75% mechanical keyboard built from code. Scroll to take it apart and let its keys spell.",
+    "words": [
+      "Yevan’s",
+      "Lab",
+      "Take it apart"
+    ]
+  },
+  "camera": {
+    "title": "The",
+    "accent": "camera",
+    "text": "A mirrorless camera built from code. Scroll to take it apart, then meet its parts.",
+    "partsTitle": "Parts bin",
+    "partNames": {
+      "front": "Front element",
+      "iris": "Aperture",
+      "focus": "Focus ring",
+      "element": "Glass",
+      "dial": "Mode dial",
+      "shutter": "Shutter button",
+      "mount": "Lens mount",
+      "sensor": "Sensor",
+      "rear": "Rear element",
+      "barrel": "Barrel"
+    }
+  },
+  "ambient": {
+    "title": "Always",
+    "accent": "on",
+    "text": "Effects that run across the whole site. The cursor and the floating stars need a mouse or a wide screen.",
+    "items": [
+      {
+        "name": "Sparkle cursor",
+        "text": "A star follows the mouse and grows over links."
+      },
+      {
+        "name": "Floating stars",
+        "text": "Small stars drift away from the pointer."
+      },
+      {
+        "name": "Smooth scroll",
+        "text": "Wheel scrolling is eased with Lenis."
+      },
+      {
+        "name": "Progress bar",
+        "text": "A line shows how far down the page you are."
+      },
+      {
+        "name": "Pixel box loader",
+        "text": "The home page loads behind a box full of pixels."
+      }
+    ]
+  }
+}

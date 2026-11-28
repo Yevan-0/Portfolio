@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "name": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "Python",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "React Router"
+      ]
+    },
+    {
+      "name": "3D and games",
+      "items": [
+        "Three.js",
+        "React Three Fiber",
+        "Rapier",
+        "Zustand"
+      ]
+    },
+    {
+      "name": "Backend and databases",
+      "items": [
+        "Node.js",
+        "Express",
+        "Spring Boot",
+        "PostgreSQL",
+        "Supabase"
+      ]
+    },
+    {
+      "name": "Data and automation",
+      "items": [
+        "TensorFlow.js",
+        "Danfo.js",
+        "face-api.js",
+        "Crawlee",
+        "Playwright"
+      ]
+    },
+    {
+      "name": "Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "ESLint",
+        "Maven",
+        "GitHub Pages"
+      ]
+    }
+  ]
+}

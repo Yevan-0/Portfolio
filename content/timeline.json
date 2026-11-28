@@ -1,0 +1,40 @@
+{
+  "work": [
+    {
+      "title": "Technical Marketing Engineer",
+      "place": "Panaceata US",
+      "period": "September 2026 – Present",
+      "points": [
+        "Developed a daycare management system for the Nevada market in the United States.",
+        "Tested an AI e-channelling system for the US market.",
+        "Working on search engine optimisation for a hospital website."
+      ]
+    },
+    {
+      "title": "Frontend Software Engineer Intern, IMI Games",
+      "place": "Arimac Digital",
+      "period": "June 2025 – September 2026",
+      "points": [
+        "Built React components and interactive ApexCharts dashboards for the LB Finance annual report.",
+        "Contributed to the Sampath Bank corporate website and CRM reporting system.",
+        "Provided on-site engineering support for the Hiru Star live voting app across 8 televised episodes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "BSc (Hons) Computer Science",
+      "place": "Informatics Institute of Technology, affiliated with the University of Westminster",
+      "period": "Expected December 2029",
+      "points": [
+        "Currently in the second year."
+      ]
+    },
+    {
+      "title": "Secondary education",
+      "place": "St. Joseph's College, Colombo 10",
+      "period": "January 2012 – April 2025",
+      "points": []
+    }
+  ]
+}

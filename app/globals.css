@@ -1,123 +1,480 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Hanson';
-  src: url('/fonts/Hanson-Bold.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+@theme static {
+  --color-ink: #000000;
+  --color-paper: #f4f1ea;
+  --color-muted: #a3a09a;
+  --color-rule: rgb(244 241 234 / 0.14);
 }
 
-@font-face {
-  font-family: 'Monument Extended';
-  src: url('/fonts/MonumentExtended-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Monument Extended';
-  src: url('/fonts/MonumentExtended-Ultrabold.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@theme {
-  --font-hanson: 'Hanson', sans-serif;
-  --font-monument: 'Monument Extended', sans-serif;
-  --font-poppins: 'Poppins', sans-serif;
-  --color-dark-purple: #3B2559;
-  --color-purple: #6537A6;
-  --color-violet: #6F36BF;
-  --color-strawberry: #D92353;
-  --color-red: #D92344;
-  --color-white: #ffffff;
-  --color-orange: #FEB26F;
-  --breakpoint-xs: 480px;
-  --breakpoint-sm: 640px;
-}
-
-.panels-row {
-  flex-direction: column;
-}
-
-.panels-desktop-only {
-  display: none;
-}
-
-.panels-mobile-only {
-  display: flex;
-}
-
-@media (min-width: 1100px) {
-  .panels-row {
-    flex-direction: row;
-  }
-
-  .panels-desktop-only {
-    display: flex !important;
-  }
-
-  .panels-mobile-only {
-    display: none !important;
-  }
-}
-
-@keyframes marquees {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquees-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animation-marque {
-  animation: marquees 25s linear infinite;
-}
-
-.animation-reverse {
-  animation: marquees-reverse 25s linear infinite;
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(-50%);
-  }
-
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animation-slide {
-  animation: slide 25s linear infinite;
-}
-
-.animation-slide:hover {
-  animation-play-state: paused;
+@theme inline {
+  --font-script: var(--font-pinyon), cursive;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
 body {
-  background-color: #3B2559;
-  color: #ffffff;
-  font-family: 'Hanson', 'Monument Extended', 'Poppins', sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+main {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 4px;
+}
+
+.chapter-light {
+  --color-ink: #dedbd0;
+  --color-paper: #15140f;
+  --color-muted: #514f46;
+  --color-rule: rgb(21 20 15 / 0.2);
+}
+
+/* Swash initial, as on Shopify Editions. */
+.drop-cap::first-letter {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.7em;
+  line-height: 0.9;
+}
+
+/* Letters of a chapter title rise out of a mask. The padding keeps italics and descenders whole. */
+.title-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0 0.12em 0.14em;
+  margin: 0 -0.12em -0.14em;
+  white-space: nowrap;
+}
+
+.title-letter {
+  display: inline-block;
+}
+
+/* Entrances. EnterMotion sets data-state; transitions apply only on the way in. */
+[data-state='out'] .title-letter {
+  translate: 0 130%;
+  rotate: 8deg;
+}
+
+[data-state='in'] .title-letter {
+  transition:
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+[data-enter='block'][data-state='out'] {
+  opacity: 0;
+  transform: translateY(5rem) scale(0.96);
+}
+
+[data-enter='block'][data-state='in'] {
+  transition:
+    opacity 0.8s ease-out,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-enter='items'][data-state='out'] > * {
+  opacity: 0;
+  translate: 0 2.5rem;
+  filter: blur(8px);
+}
+
+[data-enter='items'][data-state='in'] > * {
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s ease-out;
+}
+
+[data-enter='items'][data-state='in'] > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+[data-enter='items'][data-state='in'] > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+[data-enter='items'][data-state='in'] > :nth-child(n + 4) {
+  transition-delay: 0.3s;
+}
+
+/* Camera parts sit on a photo's top left corner, and pop out of it as the photo arrives. */
+.camera-part {
+  translate: -40% -40%;
+}
+
+[data-state='out'] .camera-part {
+  translate: 20% 20%;
+  scale: 0;
+  rotate: -120deg;
+}
+
+[data-state='in'] .camera-part {
+  transition:
+    translate 0.7s cubic-bezier(0.34, 1.8, 0.5, 1) 0.5s,
+    scale 0.7s cubic-bezier(0.34, 1.8, 0.5, 1) 0.5s,
+    rotate 0.7s ease-out 0.5s;
+}
+
+/* Out of the centred section column, edge to edge. */
+.full-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
+.chapter-dark {
+  --color-ink: #000000;
+  --color-paper: #f4f1ea;
+}
+
+.keyboard-pin {
+  height: 100svh;
+}
+
+@media (scripting: none) {
+  .keyboard-scene {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .keyboard-track {
+    height: calc(280svh + var(--words) * 55svh);
+  }
+
+  .keyboard-pin {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-parts {
+    display: none;
+  }
+}
+
+/* Sparkle cursor with a small one trailing, shown only once script has taken over a mouse. */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot span,
+.cursor-ring span {
+  display: block;
+  background: #fff;
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  translate: -50% -50%;
+}
+
+.cursor-dot span {
+  width: 28px;
+  height: 28px;
+  transition: width 0.25s, height 0.25s, rotate 0.4s;
+}
+
+.cursor-dot[data-active='true'] span {
+  width: 52px;
+  height: 52px;
+  rotate: 45deg;
+}
+
+.cursor-ring span {
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+}
+
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
+}
+
+.custom-cursor .cursor-dot,
+.custom-cursor .cursor-ring {
+  opacity: 1;
+}
+
+.terminal-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-caret {
+    animation: caret 1s steps(2, start) infinite;
+  }
+}
+
+@keyframes caret {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Loader over the home page (site-loader.tsx). It leaves by itself if script never takes over. */
+.site-loader {
+  transition: opacity 0.4s, visibility 0.4s;
+  animation: loader-out 0.4s 15s forwards;
+}
+
+.site-loader[data-done] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-outline {
+  stroke-dasharray: 1;
+  animation: draw-line 0.9s ease-in-out both;
+}
+
+.loader-pixels {
+  animation: loader-shimmer 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loader-shimmer {
+  from {
+    opacity: 0.35;
+    transform: translate(-0.5px, 0.7px);
+  }
+  to {
+    transform: translate(0.5px, -0.7px);
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The Hero's entrance waits for the loader. */
+body:has(.site-loader:not([data-done])) :is(.hero-letter, .hero-fade, .hero-rise) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .site-loader {
+    display: none;
+  }
+}
+
+/* The pinned Hero overlaps the next section, so it needs script to tear itself away. */
+@media (min-height: 38rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero-track {
+    height: 220svh;
+    margin-bottom: -100svh;
+  }
+
+  .hero-stage {
+    box-shadow: 0 30svh 0 var(--color-ink);
+  }
+}
+
+@media ((max-width: 767px) or (pointer: coarse)) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero-track {
+    height: 160svh;
+  }
+}
+
+/* Phones on their side: portrait to the right, words to the left. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .hero-portrait {
+    top: auto;
+    right: 1.5rem;
+    bottom: 0;
+    left: auto;
+    width: calc((100svh - 3rem) * 0.64);
+    translate: none;
+  }
+
+  .hero-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 60%;
+  }
+
+  .keyboard-title {
+    top: 6rem;
+    font-size: 1.875rem;
+  }
+
+  .keyboard-canvas {
+    top: 8.5rem;
+    height: calc(100% - 10.5rem);
+  }
+
+  .keyboard-parts {
+    bottom: 0.5rem;
+  }
+}
+
+.hero-nebula {
+  background:
+    radial-gradient(42% 38% at 50% 46%, rgb(176 122 74 / 0.3), transparent 70%),
+    radial-gradient(36% 46% at 18% 30%, rgb(46 96 110 / 0.36), transparent 70%),
+    radial-gradient(40% 40% at 82% 62%, rgb(78 62 128 / 0.32), transparent 70%),
+    radial-gradient(30% 28% at 76% 18%, rgb(150 84 70 / 0.22), transparent 70%),
+    radial-gradient(34% 30% at 24% 78%, rgb(40 78 86 / 0.28), transparent 70%);
+}
+
+.hero-flash {
+  background:
+    linear-gradient(to right, transparent, rgb(255 244 220 / 0.9), transparent) center / 100% 3px no-repeat,
+    linear-gradient(to bottom, transparent, rgb(255 244 220 / 0.9), transparent) center / 3px 70% no-repeat,
+    radial-gradient(circle at center, #fff 0, rgb(255 236 200 / 0.92) 7%, rgb(255 190 120 / 0.4) 20%, transparent 45%);
+}
+
+/* Hero entrance and ambient motion. Declared only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-letter {
+    animation: hero-letter 0.7s ease-out both;
+  }
+
+  .hero-fade {
+    animation: hero-letter 1s ease-out both;
+  }
+
+  .hero-rise {
+    animation: hero-rise 1s ease-out both;
+  }
+
+  .hero-nebula {
+    animation: hero-nebula 24s ease-in-out infinite alternate;
+  }
+
+  .hero-twinkle {
+    animation: hero-twinkle 4s ease-in-out infinite alternate;
+  }
+
+  .hero-mote {
+    animation: hero-mote ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes hero-nebula {
+  to {
+    transform: translate(3%, -2%) scale(1.08);
+  }
+}
+
+@keyframes hero-twinkle {
+  from {
+    opacity: 0.15;
+  }
+}
+
+@keyframes hero-mote {
+  to {
+    transform: translate(2.5rem, -4rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-lines] * {
+    stroke-dasharray: 1;
+    animation: draw-line 1.6s ease-in-out both;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+/* Phones and touch devices: no ambient animation or blur, and the words are there at once.
+   Keep the query the same as LITE in lite.ts. */
+@media (max-width: 767px), (pointer: coarse) {
+  .floating-stars,
+  .hero-mote {
+    display: none;
+  }
+
+  header {
+    backdrop-filter: none !important;
+  }
+
+  .hero-nebula,
+  .hero-twinkle,
+  .hero-rise,
+  [data-lines] * {
+    animation: none;
+  }
+
+  .hero-letter,
+  .hero-fade {
+    animation-duration: 0.3s;
+    animation-delay: 0s !important;
+  }
+
+  [data-enter='items'][data-state='out'] > * {
+    filter: none;
+  }
+}
+
+/* A thin, square-cornered scrollbar. Phones keep their own, which cannot be styled. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8a867d;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f4f1ea;
+}
+
+/* Firefox has no pseudo-elements for this. Chrome would ignore them if these applied to it. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #8a867d #000;
+  }
 }

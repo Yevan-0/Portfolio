@@ -1,0 +1,108 @@
+{
+  "photos": [
+    {
+      "src": "/images/gallery/looking-up.webp",
+      "alt": "Black and white photo of a graduate seen from behind, holding a scroll under a wide open sky",
+      "caption": "Beyond the horizon",
+      "date": "November 2026",
+      "width": 1333,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/cap-toss.webp",
+      "alt": "A graduate reaching up as a mortarboard flies into a cloudy blue sky",
+      "caption": "Taking flight",
+      "date": "November 2026",
+      "width": 1333,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/profile.webp",
+      "alt": "Black and white side profile of a graduate in cap and gown looking upwards",
+      "caption": "Profile",
+      "date": "November 2026",
+      "width": 1333,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/shared-laugh.webp",
+      "alt": "Two graduates holding flowers and laughing with each other",
+      "caption": "Unscripted joy",
+      "date": "November 2026",
+      "width": 2000,
+      "height": 1333
+    },
+    {
+      "src": "/images/gallery/embrace.webp",
+      "alt": "Black and white photo of a graduate hugging a woman tightly",
+      "caption": "The embrace",
+      "date": "November 2026",
+      "width": 1333,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/sprint.webp",
+      "alt": "A young man in red shorts running along wet sand beside the sea",
+      "caption": "Sprint",
+      "date": "September 2026",
+      "width": 1501,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/behind-the-flowers.webp",
+      "alt": "A graduate peeking over a large, colourful bunch of flowers",
+      "caption": "In full bloom",
+      "date": "November 2026",
+      "width": 1334,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/last-light.webp",
+      "alt": "Two surfers carrying their boards along a beach under heavy clouds at dusk",
+      "caption": "Last light",
+      "date": "September 2026",
+      "width": 2000,
+      "height": 1501
+    },
+    {
+      "src": "/images/gallery/adjusting-the-cap.webp",
+      "alt": "A woman in a yellow saree adjusting a graduate's cap on a lawn",
+      "caption": "Crowned with pride",
+      "date": "November 2026",
+      "width": 1333,
+      "height": 2000
+    },
+    {
+      "src": "/images/gallery/surfacing.webp",
+      "alt": "A young sea turtle lifting its head out of rippling blue water",
+      "caption": "Surfacing",
+      "date": "September 2026",
+      "width": 2000,
+      "height": 1501
+    },
+    {
+      "src": "/images/gallery/windswept.webp",
+      "alt": "A smiling young woman with windblown hair among friends on a sunlit beach",
+      "caption": "Windswept",
+      "date": "September 2026",
+      "width": 1411,
+      "height": 1880
+    },
+    {
+      "src": "/images/gallery/shoreline.webp",
+      "alt": "Three young women walking along the shore against a glittering, backlit sea",
+      "caption": "Shoreline",
+      "date": "September 2026",
+      "width": 2000,
+      "height": 1501
+    },
+    {
+      "src": "/images/gallery/wading-in.webp",
+      "alt": "A couple wading through shallow surf beside rocks and palm trees, with others following",
+      "caption": "Where the tide leads",
+      "date": "September 2026",
+      "width": 2000,
+      "height": 1501
+    }
+  ]
+}
