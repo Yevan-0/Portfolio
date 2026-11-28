@@ -1,0 +1,23 @@
+{
+  "firstName": "Yevan",
+  "lastName": "Dewathanthriarachchi",
+  "role": "Software Engineer",
+  "location": "Sri Lanka",
+  "intro": "I build software for the web. I study Computer Science at the Informatics Institute of Technology and work as a Technical Marketing Engineer at Panaceata US.",
+  "portrait": {
+    "src": "/images/portrait-yevan-v2.webp",
+    "alt": "Portrait of Yevan smiling, wearing a black polo shirt"
+  },
+  "about": [
+    "Hi, I'm Yevan, a developer based in Sri Lanka. Studying at the Informatics Institute of Technology in my second year, BSc (Hons) Computer Science. Also working as a full-time Technical Marketing Engineer at Panaceata US.",
+    "I also work as a freelance photographer."
+  ],
+  "contact": {
+    "email": "hello@yevanda.com",
+    "emailReady": true,
+    "whatsapp": "+94774404787",
+    "linkedin": "https://www.linkedin.com/in/yevan-dewathanthriarachchi-512693247",
+    "github": "https://github.com/Yevan-0"
+  },
+  "cv": ""
+}
